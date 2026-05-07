@@ -1,168 +1,227 @@
-# Fatigue Risk Prediction System 🏥
+# Fatigue Risk Prediction System
 
-AI-Powered Healthcare Application using Neural Networks
+AI-powered healthcare application for predicting fatigue risk from wearable health data using a neural network.
 
----
+## Project Overview
 
-## 📋 Quick Start
+This project processes six months of daily wearable health data, creates fatigue-risk labels, trains a neural network classifier, evaluates model performance, and provides a simple browser-based healthcare interface.
 
-### 1. Setup Project Structure
+The prediction classes are:
 
-```bash
-fatigue-prediction-project/
-├── data/                               # Place your CSV here
-├── scripts/                            # Python scripts (5 files)
-├── outputs/                            # Generated files (auto-created)
-├── app/                                # Web interface
-├── requirements.txt
-├── run_all.py
-└── README.md
+- Low risk
+- Medium risk
+- High risk
+
+## Project Structure
+
+```text
+fatigue_ risk_ prediction/
+|-- app/
+|   `-- healthcare_app.html
+|-- data/
+|   `-- wearables_health_6mo_daily.csv
+|-- outputs/
+|   `-- generated models, metrics, arrays, and charts
+|-- scripts/
+|   |-- exploration.py
+|   |-- target_creation.py
+|   |-- preprocessing.py
+|   |-- neural_network.py
+|   `-- evaluation.py
+|-- requirements.txt
+|-- run_all.py
+`-- readme.md
 ```
 
-### 2. Install Dependencies
+## Requirements
+
+- Python 3.8 or newer
+- pip
+- A local copy of `wearables_health_6mo_daily.csv` in the `data/` folder
+
+Install the Python dependencies from `requirements.txt`:
 
 ```bash
-# Create virtual environment
-python -m venv venv
-
-# Activate it
-# Windows:
-venv\Scripts\activate
-# Mac/Linux:
-source venv/bin/activate
-
-# Install packages
 pip install -r requirements.txt
 ```
 
-### 3. Add Your Dataset
+Main packages used:
 
-Place `wearables_health_6mo_daily.csv` in the `data/` folder
+- pandas
+- numpy
+- tensorflow
+- scikit-learn
+- matplotlib
+- seaborn
 
-### 4. Run the Project
+## Setup
 
-**Option A - Run all at once:**
+Create and activate a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Windows PowerShell:
+
+```bash
+venv\Scripts\Activate.ps1
+```
+
+Command Prompt:
+
+```bash
+venv\Scripts\activate.bat
+```
+
+macOS or Linux:
+
+```bash
+source venv/bin/activate
+```
+
+Then install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Dataset
+
+Place the dataset at:
+
+```text
+data/wearables_health_6mo_daily.csv
+```
+
+The pipeline expects this exact filename.
+
+## Running the Full Pipeline
+
+Run all five steps with:
+
 ```bash
 python run_all.py
 ```
 
-**Option B - Step by step:**
+The script checks that the dataset exists, asks for confirmation, then runs each stage in order.
+
+## Running Each Step Manually
+
+You can also run the pipeline one script at a time:
+
 ```bash
-python scripts/step1_exploration.py
-python scripts/step2_target_creation.py
-python scripts/step3_preprocessing.py
-python scripts/step4_neural_network.py
-python scripts/step5_evaluation.py
+python scripts/exploration.py
+python scripts/target_creation.py
+python scripts/preprocessing.py
+python scripts/neural_network.py
+python scripts/evaluation.py
 ```
 
-### 5. View Results
+## Pipeline Steps
 
-- Check `outputs/` folder for generated files
-- Open `app/healthcare_app.html` in browser
+| Step | Script | Purpose | Main Outputs |
+| --- | --- | --- | --- |
+| 1 | `scripts/exploration.py` | Explore and visualize the raw wearable dataset | Exploration charts |
+| 2 | `scripts/target_creation.py` | Create fatigue-risk labels | `wearables_with_fatigue.csv` |
+| 3 | `scripts/preprocessing.py` | Prepare features, scale data, and split train/validation/test sets | `.npy` arrays, scaler, label encoder |
+| 4 | `scripts/neural_network.py` | Train the neural network classifier | `fatigue_model.keras`, training charts |
+| 5 | `scripts/evaluation.py` | Evaluate model performance on the test set | Confusion matrix, metrics, prediction files |
 
----
+Estimated runtime: 10 to 15 minutes, depending on your machine.
 
-## 📊 What Each Script Does
+## Generated Files
 
-| Script | Purpose | Time | Output |
-|--------|---------|------|--------|
-| step1_exploration.py | Data analysis | ~30s | data_exploration.png |
-| step2_target_creation.py | Create labels | ~1min | wearables_with_fatigue.csv |
-| step3_preprocessing.py | Feature engineering | ~1min | *.npy files |
-| step4_neural_network.py | Train model | ~5-10min | model.keras |
-| step5_evaluation.py | Evaluate performance | ~1min | confusion_matrix.png |
+After a successful run, the `outputs/` folder may contain files such as:
 
-**Total Time: 10-15 minutes**
-
----
-
-## 🎯 Expected Results
-
-- **Test Accuracy:** 90-95%
-- **Model:** 4-layer neural network
-- **Features:** 30 input features
-- **Classes:** Low/Medium/High risk
-
----
-
-## 📁 Generated Files
-
-After running, `outputs/` will contain:
-
-```
+```text
 outputs/
-├── wearables_with_fatigue.csv          # Dataset with labels
-├── X_train_scaled.npy                  # Training data
-├── X_val_scaled.npy                    # Validation data
-├── X_test_scaled.npy                   # Test data
-├── y_train.npy, y_val.npy, y_test.npy  # Labels
-├── fatigue_prediction_model.keras      # Trained model ⭐
-├── scaler.pkl                          # Feature scaler
-├── label_encoder.pkl                   # Label encoder
-├── *.png                               # Visualizations
-└── evaluation_results.pkl              # Metrics
+|-- wearables_with_fatigue.csv
+|-- X_train_scaled.npy
+|-- X_val_scaled.npy
+|-- X_test_scaled.npy
+|-- y_train.npy
+|-- y_val.npy
+|-- y_test.npy
+|-- fatigue_model.keras
+|-- scaler.pkl
+|-- label_encoder.pkl
+|-- evaluation_results.pkl
+|-- y_pred.npy
+|-- y_pred_proba.npy
+|-- confusion_matrix.png
+|-- class_distribution.png
+|-- confidence_analysis.png
+`-- training_curves.png
 ```
 
----
+Some older generated files may also appear if the pipeline has been run with previous script versions.
 
-## 🛠️ Troubleshooting
+## Healthcare App
 
-### Virtual Environment Not Activating
+Open the HTML app in a browser:
+
+```text
+app/healthcare_app.html
+```
+
+The app presents a healthcare-style interface for fatigue-risk prediction, including risk levels, confidence information, alerts, and recommendations.
+
+## Troubleshooting
+
+### PowerShell blocks virtual environment activation
+
+Run this once in PowerShell:
 
 ```bash
-# Windows PowerShell - Run as Administrator
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
 
-# Then try again
+Then activate the virtual environment again:
+
+```bash
 venv\Scripts\Activate.ps1
 ```
 
 ### ModuleNotFoundError
 
+Make sure your virtual environment is active, then reinstall dependencies:
+
 ```bash
-# Make sure venv is activated (see: (venv) in terminal)
 pip install -r requirements.txt
 ```
 
-### Dataset Not Found
+### Dataset not found
 
-- Ensure CSV is in `data/` folder
-- Check filename matches exactly: `wearables_health_6mo_daily.csv`
+Check that the file exists at:
 
----
+```text
+data/wearables_health_6mo_daily.csv
+```
 
-## 📱 Healthcare App
+The filename must match exactly.
 
-Open `app/healthcare_app.html` to see:
-- Real-time risk prediction
-- Alert system (Low/Medium/High)
-- Personalized recommendations
-- Confidence scores
+### Evaluation cannot load the model
 
----
+Run the training step before evaluation:
 
-## 🎓 For Submission
+```bash
+python scripts/neural_network.py
+python scripts/evaluation.py
+```
 
-Include:
-1. All Python scripts (5 files)
-2. Training visualizations (.png files)
-3. Confusion matrix
-4. Healthcare app (HTML)
-5. This README
-6. Brief report explaining your approach
+The evaluation script expects:
 
----
+```text
+outputs/fatigue_model.keras
+```
 
-## ✅ Success Checklist
+## Submission Checklist
 
-- [ ] Python 3.8+ installed
-- [ ] Virtual environment created
-- [ ] Dependencies installed
-- [ ] CSV in data/ folder
-- [ ] All 5 scripts run successfully
-- [ ] Model accuracy > 85%
-- [ ] Healthcare app works in browser
-
----
-
-**Good luck with your project! 🚀**
+- [ ] Python dependencies installed
+- [ ] Dataset placed in `data/`
+- [ ] All five scripts run successfully
+- [ ] Trained model generated in `outputs/`
+- [ ] Evaluation results generated
+- [ ] Healthcare app opens in the browser
+- [ ] README included with the project
